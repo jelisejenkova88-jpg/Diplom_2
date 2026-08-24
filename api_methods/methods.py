@@ -4,7 +4,8 @@ from url import Url
 
 class Methods:
 
-    @staticmethod    
+    @staticmethod 
+    @allure.step("Создание пользователя")   
     def create_user(email, password, name):
         payload = {
             "email": email,
@@ -15,6 +16,7 @@ class Methods:
         return response
 
     @staticmethod
+    @allure.step("Авторизация пользователя") 
     def login_user(email, password):
         payload = {
             "email": email,
@@ -24,6 +26,7 @@ class Methods:
         return response
 
     @staticmethod
+    @allure.step("Создание заказа") 
     def create_order(payload : dict, token : str | None = None): 
         headers = {"Content-Type": "application/json"}
         if token:
